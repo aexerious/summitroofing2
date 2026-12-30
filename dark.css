@@ -1,0 +1,73 @@
+/* Summit Roofing, version 4: dark theme preview.
+   Loaded after style.css by dark.html. It flips the color tokens, then corrects the few parts
+   that use their own shades. Photographs and the lime pieces keep their colors. */
+
+:root {
+  color-scheme: dark;
+  --white: #111214;
+  --tint: #191a1d;
+  --line: #2d2f34;
+  --muted: #a0a5ad;
+  --ink: #f4f5f7;
+  --line-strong: #62666e;
+  --ink-line: #d4d7dc;
+  --ink-muted: #5a5f66;
+}
+
+/* These sit on lime, white paper or a photograph, so they keep the light theme's colors */
+.quote, .folder, .notes, .tag, .scan {
+  --white: #fff; --tint: #f4f5f7; --line: #d4d7dc; --muted: #646970; --ink: #111214; --line-strong: #9a9fa7;
+}
+.quote, .folder { color-scheme: light; color: var(--ink); }
+.tag { color: var(--ink); }
+
+/* Shared parts */
+.marquee li { color: #c5c9cf; }
+@media (hover: hover) {
+  .button:not(.quote *):hover { background: #d4d7dc; border-color: #d4d7dc; }
+  .button-quiet:not(.quote *):hover { background: var(--white); border-color: var(--ink); }
+}
+@media (min-width: 761px) and (hover: hover) { .dock li a:not([aria-current]):hover { background: #2d2f34; } }
+
+/* Hero */
+.hero-figure::before { background-image: radial-gradient(circle, #3a3d43 1px, transparent 1.2px); }
+
+/* Installation drawing */
+.sheet-deck { fill: #2a2c31; }
+.sheet-membrane { fill: #5b6068; }
+.sheet-open { fill: rgb(17 18 20 / .55); }
+.layer .line { stroke: #6d727a; }
+.layer .line-dashed { stroke: #9a9fa7; }
+.batten { stroke: #b4b8bf; }
+.edge { fill: #3a3d43; }
+.edge-dark { fill: #a9adb4; }
+
+/* Inspection is the one dark card in the light theme, so here it is the light one */
+.card-inspect .checks li { color: #44474d; }
+.card-inspect .demo-toggle { border-color: #c2c6cc; }
+@media (hover: hover) {
+  .card-inspect:hover { border-color: #fff; }
+  .card-inspect .demo-toggle:hover { border-color: var(--white); }
+}
+
+/* Folder: the shadow and focus rings fall on the dark card */
+.folder-ground { background: rgb(0 0 0 / .55); }
+.folder-toggle:focus-visible path { stroke: #f4f5f7; }
+.folder-item:focus-visible { outline-color: #f4f5f7; }
+
+/* Preview */
+.viewer .layers path { fill: #2a2c31; }
+.viewer .layers :is(.guide, .lines, .lead) { fill: none; }
+.viewer .layers .is-metal path:first-child { fill: var(--ink); }
+.viewer .layers .is-open path:first-child { fill: rgb(17 18 20 / .5); }
+.viewer .layers .is-membrane path:first-child { fill: #5b6068; }
+.viewer::backdrop { background: rgb(0 0 0 / .7); }
+html:has(.viewer[open]) { background: #050506; }
+
+/* Globe */
+.globe-title .flip-char { background-image: linear-gradient(#fff 22%, #7c818a 84%); }
+.globe-ball { background: radial-gradient(circle at 50% 38%, #26282c 40%, #16171a 100%); }
+.globe-stage::after { background: linear-gradient(rgb(25 26 29 / 0), rgb(25 26 29 / .72) 62%, var(--tint)); }
+
+/* Approach */
+.steps svg { background-image: radial-gradient(circle, #2d2f34 1px, transparent 1.2px); }
